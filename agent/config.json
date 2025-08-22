@@ -1,0 +1,7 @@
+ 
+{
+  "backend_url": "http://127.0.0.1:8001/api/v1/ingest/",
+  "api_key": "change-this-agent-key",
+  "interval_seconds": 0,
+  "verify_tls": true
+}

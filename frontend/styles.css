@@ -1,0 +1,114 @@
+:root {
+    --bg: #0f172a;
+    --card: #111827;
+    --muted: #94a3b8;
+    --text: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 16px;
+    border-bottom: 1px solid #1f2937;
+}
+
+h1 {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.controls input,
+.controls select,
+.controls button {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0b1220;
+    color: var(--text);
+}
+
+.controls button {
+    cursor: pointer;
+}
+
+#meta {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+main {
+    padding: 16px;
+}
+
+.tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.node {
+    background: var(--card);
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: 6px 0;
+}
+
+.node .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.toggle {
+    cursor: pointer;
+    font-weight: bold;
+    width: 18px;
+    text-align: center;
+}
+
+.pid {
+    color: #a78bfa;
+    font-variant-numeric: tabular-nums;
+}
+
+.cpu,
+.mem {
+    font-variant-numeric: tabular-nums;
+    color: #34d399;
+}
+
+.dim {
+    color: var(--muted);
+}
+
+.children {
+    margin-left: 22px;
+    padding-left: 10px;
+    border-left: 1px dashed #374151;
+}
+
+.hidden {
+    display: none;
+}
+
+.highlight {
+    outline: 2px solid #2563eb;
+}

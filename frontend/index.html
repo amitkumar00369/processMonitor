@@ -1,0 +1,33 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Process Monitor</h1>
+        <div class="controls">
+            <label>Host:
+                <select id="hostSelect"></select>
+            </label>
+            <input id="search" placeholder="Search process or PID" />
+            <button id="refreshBtn">Refresh</button>
+            <label class="auto-refresh"><input type="checkbox" id="autoRefresh" /> Auto refresh (10s)</label>
+        </div>
+        <div id="meta"></div>
+    </header>
+
+    <main>
+        <ul id="tree" class="tree"></ul>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

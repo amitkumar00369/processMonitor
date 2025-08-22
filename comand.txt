@@ -1,0 +1,40 @@
+pip install psutil requests pyinstaller
+pyinstaller --onefile --noconsole agent.py
+# Output at dist/agent.exe ; place a config.json next to it based on config.example.json
+
+
+///backend
+cd backend
+python -m venv .venv && . .venv/Scripts/activate  # on Windows PowerShell use .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env  # set SECRET_KEY and API_KEY
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8001
+
+
+//agent
+
+cd agent
+pip install psutil requests pyinstaller
+# edit config.example.json values to point to your backend, then save as config.json
+pyinstaller --onefile --noconsole agent.py
+# copy dist/agent.exe and config.json to the target Windows machine
+# Double-click agent.exe to send once; set interval_seconds>0 to keep sending
+
+
+// frontend
+
+cd frontend
+# Simple Python server
+python -m http.server 5500
+# Visit http://127.0.0.1:5500 in your browser
+
+
+// body fo api/v1/ingest/
+{
+  "hostname": "DESKTOP-1234",
+  "captured_at": "2025-08-21T09:30:00Z",
+  "processes": [
+    {"pid": 1200, "ppid": 1, "name": "System", "cpu_percent": 0.0, "mem_rss": 102400, "mem_percent": 0.1}
+  ]
+}
